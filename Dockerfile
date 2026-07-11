@@ -8,7 +8,7 @@
 # Base images are pinned by digest for reproducibility (tag kept for readability; Dependabot's
 # docker ecosystem bumps both the tag and the digest).
 # cargo-chef base: lets us cache the dependency build separately from the source build.
-FROM rust:1.96.0-slim-trixie@sha256:082a5849a6870672b5f7a5bf4eddc71723fce38756fd834a0d734a5306a310ab AS chef
+FROM rust:1.97.0-slim-trixie@sha256:14c4fe50ea427dc42381a1a09a9a839c1d2346a2e508cd491bf02c659dbc0ed7 AS chef
 RUN cargo install cargo-chef --locked
 WORKDIR /src
 
@@ -30,7 +30,7 @@ COPY . .
 RUN cargo build --release --locked --bin cwii \
  && cp target/release/cwii /cwii
 
-FROM gcr.io/distroless/cc-debian13:nonroot@sha256:d3cda6e91129130d7229a1806b6a73d292ef245ab032da7851907798024cefba
+FROM gcr.io/distroless/cc-debian13:nonroot@sha256:aded2458d026e046cb68199db0e5793e1028ffa143f7258f3c4278253e20add7
 COPY --from=builder /cwii /usr/local/bin/cwii
 USER 65532:65532
 ENTRYPOINT ["/usr/local/bin/cwii"]
